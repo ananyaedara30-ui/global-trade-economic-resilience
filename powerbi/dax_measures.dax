@@ -1,0 +1,142 @@
+// =============================================================================
+// Power BI Desktop DAX Measures — Global Merchandise Trade & Economic Resilience
+// Student: Ananya Edara (BST-CS4BD-08)
+// Rule: Create a dedicated `_Measures` table and paste each measure below.
+// All non-additive ratios use strict DIVIDE(SUM(...), SUM(...)) — NEVER AVG().
+// =============================================================================
+
+// ---------- PAGE 1: EXECUTIVE OVERVIEW ----------
+
+Total Exports (USD) =
+SUM(mart_country_year_kpis[total_exports_usd])
+
+Total Imports (USD) =
+SUM(mart_country_year_kpis[total_imports_usd])
+
+Total Trade (USD) =
+SUM(mart_country_year_kpis[total_trade_usd])
+
+Trade Balance (USD) =
+[Total Exports (USD)] - [Total Imports (USD)]
+
+Export Import Ratio =
+DIVIDE([Total Exports (USD)], [Total Imports (USD)])
+
+Prior Year Exports (USD) =
+VAR CurYear = MAX(dim_year[year])
+RETURN
+    CALCULATE(
+        [Total Exports (USD)],
+        FILTER(ALL(dim_year), dim_year[year] = CurYear - 1)
+    )
+
+YoY Export Growth (%) =
+VAR PY = [Prior Year Exports (USD)]
+RETURN
+    IF(ISBLANK(PY) || PY = 0, BLANK(), DIVIDE([Total Exports (USD)] - PY, PY))
+
+// Strict SUM / SUM Trade Openness (% of GDP) — aligned eligible population!
+Eligible Trade for GDP (USD) =
+CALCULATE(
+    SUM(mart_country_year_kpis[total_trade_usd]),
+    mart_country_year_kpis[has_valid_gdp] = TRUE()
+)
+
+Eligible GDP (USD) =
+SUM(mart_country_year_kpis[gdp_current_usd])
+
+Trade Openness (% GDP) =
+DIVIDE([Eligible Trade for GDP (USD)], [Eligible GDP (USD)])
+
+S19 Taiwan Preserved Exports (USD) =
+CALCULATE(
+    [Total Exports (USD)],
+    dim_country[country_iso3] = "S19"
+)
+
+// ---------- PAGE 2: TRADE DRIVERS & MARKET ANALYSIS ----------
+
+Sector Exports (USD) =
+SUM(fact_country_sector_year[export_value_usd])
+
+Sector Share of World Exports (%) =
+DIVIDE(
+    [Sector Exports (USD)],
+    CALCULATE([Sector Exports (USD)], ALL(fact_country_sector_year[sector_group]))
+)
+
+Sector 2020 Exports (USD) =
+CALCULATE([Sector Exports (USD)], FILTER(ALL(dim_year), dim_year[year] = 2020))
+
+Sector 2024 Exports (USD) =
+CALCULATE([Sector Exports (USD)], FILTER(ALL(dim_year), dim_year[year] = 2024))
+
+Sector Growth 2020 to 2024 (%) =
+DIVIDE([Sector 2024 Exports (USD)] - [Sector 2020 Exports (USD)], [Sector 2020 Exports (USD)])
+
+Average Export HHI (Country Level) =
+AVERAGE(mart_country_year_kpis[export_hhi])
+
+Concentration Risk Flag =
+VAR hhi = [Average Export HHI (Country Level)]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(hhi), "N/A",
+        hhi > 0.25, "High Risk (>0.25)",
+        hhi > 0.15, "Moderate (0.15-0.25)",
+        "Diversified (<0.15)"
+    )
+
+Population-Weighted Internet (%) =
+VAR WeightedSum =
+    SUMX(
+        FILTER(
+            mart_country_year_kpis,
+            NOT ISBLANK(mart_country_year_kpis[internet_users_pct])
+                && NOT ISBLANK(mart_country_year_kpis[population])
+        ),
+        mart_country_year_kpis[internet_users_pct] * mart_country_year_kpis[population]
+    )
+VAR EligiblePop =
+    CALCULATE(
+        SUM(mart_country_year_kpis[population]),
+        NOT ISBLANK(mart_country_year_kpis[internet_users_pct])
+    )
+RETURN
+    DIVIDE(WeightedSum, EligiblePop) / 100.0
+
+// ---------- PAGE 3: DATA QUALITY & GOVERNANCE ----------
+
+Total Bronze Rows Ingested =
+SUM(dq_source_summary[rows_bronze])
+
+Total Silver Rows Passed =
+SUM(dq_source_summary[rows_silver])
+
+Total Quarantined Rows =
+SUM(dq_source_summary[rows_quarantined])
+
+Overall Pipeline Pass Rate (%) =
+DIVIDE([Total Silver Rows Passed], [Total Bronze Rows Ingested])
+
+Max Reconciliation Diff (USD) =
+MAX(dq_reconciliation[export_diff_vs_silver_usd])
+
+Reconciliation Badge =
+IF([Max Reconciliation Diff (USD)] < 1.0, "PASS ($0.00 diff)", "CHECK REQUIRED")
+
+Latest Data Freshness UTC =
+MAX(dq_source_summary[freshness_utc])
+
+Missing GDP WDI Rows =
+CALCULATE(
+    SUM(dq_validation_rules[affected_rows]),
+    dq_validation_rules[rule_name] = "is_gdp_missing = TRUE"
+)
+
+Missing Internet WDI Rows =
+CALCULATE(
+    SUM(dq_validation_rules[affected_rows]),
+    dq_validation_rules[rule_name] = "is_internet_missing = TRUE"
+)

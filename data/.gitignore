@@ -1,0 +1,5 @@
+# Keep medallion layer folders in Git via .gitkeep, but ignore all actual data files
+*
+!.gitignore
+!*/
+!**/.gitkeep

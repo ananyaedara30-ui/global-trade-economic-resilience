@@ -1,0 +1,37 @@
+{
+  "verified_at_utc": "2026-12-16T23:44:55Z",
+  "cluster_name": "AnanyaCluster",
+  "tier": "M0 Free",
+  "cloud_provider_region": "AWS eu-central-1 (Frankfurt)",
+  "database": "ananya_big_data_trade",
+  "collection": "world_bank_wdi_raw",
+  "storage_mode_preserved": "local",
+  "ping_ms": 889.0,
+  "unique_compound_index": "country_iso3_1_year_1",
+  "document_count_after_first_upload": 1085,
+  "document_count_after_second_upload": 1085,
+  "duplicates_created_on_rerun": 0,
+  "distinct_economies": 217,
+  "years_covered": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "exact_value_and_null_parity": true,
+  "preserved_null_counts": {
+    "country_iso3": 0,
+    "year": 0,
+    "country_name": 0,
+    "gdp_current_usd": 52,
+    "gdp_per_capita_usd": 52,
+    "population": 0,
+    "internet_users_pct": 176,
+    "urban_population_pct": 0
+  },
+  "upload_durations_sec": {
+    "first_run": 4.65,
+    "second_run": 3.87
+  }
+}

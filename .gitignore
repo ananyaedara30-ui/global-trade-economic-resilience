@@ -1,0 +1,35 @@
+# Secrets & local environment config (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw & processed datasets (keep GitHub repo lightweight; reproducible acquisition in docs/)
+data/bronze/*
+data/silver/*
+data/gold/*
+data/quarantine/*
+data/reference/*
+!data/**/.gitkeep
+*.csv
+*.json
+*.parquet
+!docs/**/*.json
+!powerbi/**/*.json
+
+# OS / editor noise & internal build logs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+OVERNIGHT_PROGRESS.md

@@ -1,0 +1,88 @@
+{
+  "verified_at_utc": "2026-12-17T00:54:56Z",
+  "aws_profile": "ananya-trade-portfolio",
+  "aws_region": "eu-north-1",
+  "s3_bucket": "ananya-global-trade-portfolio-2026",
+  "iam_note": "Executed under temporary browser-based AWS CLI login role (AccountFullAccessRole) with strict Python bucket & prefix guardrails; IAM-level least privilege policy is documented in docs/iam_least_privilege_policy.json for future dedicated IAM user enforcement.",
+  "bucket_security_preflight": {
+    "bucket": "ananya-global-trade-portfolio-2026",
+    "region": "eu-north-1",
+    "encryption": [
+      "AES256"
+    ],
+    "public_access_block": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    }
+  },
+  "total_files_uploaded": 38,
+  "total_bytes_uploaded": 14747548,
+  "bronze_archived_keys": [
+    "bronze/CEPII_BACI_Trade_2020_2024.csv",
+    "bronze/World_Bank_WDI_2020_2024.json",
+    "bronze/country_lookup_iso3.csv",
+    "bronze/hs2_product_lookup.csv"
+  ],
+  "exported_layer_file_counts": {
+    "silver": 3,
+    "quarantine": 2,
+    "gold": 28
+  },
+  "sha256_roundtrip_checks": [
+    {
+      "s3_key": "bronze/CEPII_BACI_Trade_2020_2024.csv",
+      "sha256": "fe9c221911e96b8a2d2f93efac2a17c2640204f1679e3cfe9f18566338415a92",
+      "bytes": 5484522,
+      "verified": true
+    },
+    {
+      "s3_key": "bronze/World_Bank_WDI_2020_2024.json",
+      "sha256": "073708a796a899d6e900bb88e4ea96538bd75907c30714c768d396e2aae04596",
+      "bytes": 303333,
+      "verified": true
+    },
+    {
+      "s3_key": "bronze/country_lookup_iso3.csv",
+      "sha256": "7c5842d67fa0d9107be7d4a0c00c6c4ec11690a2e8f227540ebc87f5a4bb231b",
+      "bytes": 23261,
+      "verified": true
+    },
+    {
+      "s3_key": "bronze/hs2_product_lookup.csv",
+      "sha256": "4019474ac32330422f41f0d505c5378e88466328c25b3a5173c4323bc5d74dfc",
+      "bytes": 5632,
+      "verified": true
+    },
+    {
+      "s3_key": "silver/silver_baci_trade.parquet",
+      "sha256": "9c678823ab9e5e46d68e250785c5b1cdcfcbaf231bc1db3fde1ece6c391246e0",
+      "bytes": 2324322,
+      "verified": true
+    },
+    {
+      "s3_key": "gold/fact_trade_country_hs2_year.parquet",
+      "sha256": "ffeb63a3cde369b2f7e43a1df58132d69254197c944498944e299d5cce36be92",
+      "bytes": 2315021,
+      "verified": true
+    },
+    {
+      "s3_key": "gold/mart_country_year_kpis.parquet",
+      "sha256": "77e9ca0867e1bb408dfb38f76ead9572316fad91dbfef199720b99fe97d18427",
+      "bytes": 111724,
+      "verified": true
+    },
+    {
+      "s3_key": "gold/gold_ml_country_clusters.parquet",
+      "sha256": "79936c1a42c85227711ec51f3ef049e60ea222a6f425c2fe8b7432abd8f4ed32",
+      "bytes": 30713,
+      "verified": true
+    }
+  ],
+  "original_dataset_sha256": {
+    "CEPII_BACI_Trade_2020_2024.csv": "fe9c221911e96b8a2d2f93efac2a17c2640204f1679e3cfe9f18566338415a92",
+    "World_Bank_WDI_2020_2024.json": "073708a796a899d6e900bb88e4ea96538bd75907c30714c768d396e2aae04596"
+  },
+  "duration_sec": 15.3
+}

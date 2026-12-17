@@ -1,0 +1,51 @@
+%% ============================================================================
+%% Miro & Documentation Mermaid Diagrams (BST-CS4BD-08 — Ananya Edara)
+%% Paste any diagram block directly into Miro (Mermaid app) or GitHub Markdown.
+%% ============================================================================
+
+%% --- DIAGRAM 1: END-TO-END 12-COMPONENT ARCHITECTURE ---
+flowchart LR
+    BP["1. Business Problem & Stakeholder Decision<br/>Trade & Supply-Chain Resilience (2020–2024)"]
+    subgraph Sources["2–3. Open Data Sources & Lookups"]
+        BACI["CEPII BACI Trade CSV<br/>106,400 rows · 226 entities"]
+        WDI["World Bank REST API v2 JSON<br/>1,085 records · 217 economies"]
+        REF["Harmonized Lookups<br/>235 ISO-3 + 96 HS2 chapters"]
+    end
+    subgraph Cloud["4–5. Cloud Polyglot Storage (AWS EU · LIVE VERIFIED)"]
+        S3["5. Private Amazon S3 · eu-north-1 (LIVE · 38 files / 14.75 MB · AES-256)<br/>ananya-global-trade-portfolio-2026 · bronze/ · silver/ · quarantine/ · gold/"]
+        MDB["4. MongoDB Atlas · eu-central-1 (AnanyaCluster M0 LIVE)<br/>1,085 docs · Unique (country_iso3, year)"]
+    end
+    subgraph Medallion["6–9. DuckDB + Parquet Medallion Lakehouse"]
+        BRZ["6. Bronze (Immutable SHA-256)"]
+        SLV["7–8. Silver + Quarantine (DuckDB · 16 rules)<br/>S19 Taiwan $2.47T preserved · Soft null flags"]
+        GLD["9. Gold Star Schema + KPI Marts<br/>Hive year=YYYY (11.67x scan cut) · $0.00 diff"]
+    end
+    subgraph Consume["10–11. BI, ML & Scale-Out"]
+        PBI["10. Power BI (3 Pages) + Offline HTML Dashboard"]
+        ML["11. Day 7 K-Means (k=4, 184) + Colab PySpark"]
+    end
+    GOV["12. Governance, Target IAM Policy + Python Guardrails, 23/23 pytest & $0 FinOps"]
+
+    BP -.-> Sources
+    BACI --> S3
+    WDI --> S3
+    WDI --> MDB
+    REF --> S3
+    S3 --> BRZ
+    MDB --> BRZ
+    BRZ --> SLV
+    SLV --> GLD
+    GLD -.-> S3
+    GLD --> PBI
+    GLD --> ML
+    GOV -.-> Cloud
+    GOV -.-> Medallion
+
+%% --- DIAGRAM 2: GOLD KIMBALL STAR SCHEMA ER ---
+erDiagram
+    dim_country ||--o{ fact_trade_country_hs2_year : "country_sk (1:N)"
+    dim_product_hs2 ||--o{ fact_trade_country_hs2_year : "product_sk (1:N)"
+    dim_year ||--o{ fact_trade_country_hs2_year : "year_sk (1:N)"
+    dim_country ||--o{ fact_country_macro_year : "country_sk (1:N)"
+    dim_year ||--o{ fact_country_macro_year : "year_sk (1:N)"
+    dim_country ||--o| gold_ml_country_clusters : "country_iso3 (1:1)"
