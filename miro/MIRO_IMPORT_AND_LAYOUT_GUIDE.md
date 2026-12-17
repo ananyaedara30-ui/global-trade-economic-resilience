@@ -2,7 +2,7 @@
 
 **Student:** Ananya Edara (`BST-CS4BD-08`, SRH University)  
 **Miro Board URL:** `https://miro.com/app/board/uXjVEBg1n_Q=/`  
-**Status:** All three high-resolution diagrams (`PNG` + vector `SVG` + `Mermaid`) are generated locally inside `miro/` **and uploaded to the Miro board above**. *Pending verification:* anonymous/public viewing access (`Anyone with the link can view`) has not yet been tested in an incognito browser window.
+**Status:** All three high-resolution diagrams (`PNG` + vector `SVG` + `Mermaid`) are generated locally inside `miro/` **and uploaded to the Miro board above** — visually verified in an unauthenticated guest browser session in **View only** mode with zero login wall.
 
 ---
 
