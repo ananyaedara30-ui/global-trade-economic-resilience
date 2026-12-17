@@ -11,6 +11,7 @@
 | Evaluated Path | Result | Technical / Institutional Root Cause |
 |---|---|---|
 | **Native Power BI Desktop on macOS (Apple Silicon)** | **Unsupported** | Microsoft publishes Power BI Desktop exclusively as a Windows x64 executable (`PBIDesktopSetup_x64.exe`); there is no native macOS build. |
+| **Local Virtualization Check (`UTM` / `VirtualBox`)** | **No Windows VM Available** | Verified local `/Applications`: `UTM.app` contains `0` VMs and `VirtualBox.app` contains only `Kali Linux ARM64` (zero authorized Windows installations available). |
 | **Power BI Service / Microsoft Fabric Web Authoring** | **Blocked by Tenant Policy** | The SRH University Microsoft 365 tenant blocks self-service Microsoft Fabric / Power BI workspace registration for student accounts. |
 | **Programmatic / Synthetic `.pbix` Generation on macOS** | **Rejected (Academic Integrity)** | A valid `.pbix` file requires an embedded Analysis Services (VertiPaq) binary data model compiled by the Windows Power BI engine. Fabricating a dummy or unverified `.pbix` archive would violate academic honesty and fail on open. |
 | **Windows PC / University Lab PC Assembly (Recommended)** | **Feasible (~20–25 min)** | Every table, DAX measure, Power Query M script, JSON theme, and visual layout coordinate is already built and verified in `powerbi/` + `data/gold/bi_csv/`. |

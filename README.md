@@ -4,7 +4,8 @@
 **Student:** Ananya Edara (Individual Portfolio Submission)  
 **Module:** `BST-CS4BD-08` — Big Data & Business Intelligence (SRH University · Professor: Bharadwaj Pulipati)
 
-[![CI](https://img.shields.io/badge/GitHub%20Actions%20CI-Passing%20(Run%2049960502875)-15803D)](https://github.com/ananyaedara30-ui/global-trade-economic-resilience/actions/runs/49960502875)
+[![CI](https://img.shields.io/badge/GitHub%20Actions%20CI-Passing%20(Run%2049962097961)-15803D)](https://github.com/ananyaedara30-ui/global-trade-economic-resilience/actions)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages%20Online-0F766E)](https://ananyaedara30-ui.github.io/global-trade-economic-resilience/)
 [![Tests](https://img.shields.io/badge/pytest-23%20Tests%20Passing-15803D)](#quickstart--local-reproducibility-0-offline)
 [![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-Live%20Verified%20(1%2C085%20docs)-059669)](docs/mongodb_verification_report.md)
 [![Amazon S3](https://img.shields.io/badge/Amazon%20S3-Live%20Verified%20(38%20files%20%C2%B7%20eu--north--1)-2563EB)](docs/s3_verification_results.json)
@@ -37,6 +38,10 @@
 ---
 
 ## Executive BI Dashboard & Verified Findings
+
+> **Live Public Interactive Dashboard (GitHub Pages · Verified Desktop `1440px` & Mobile `414px`, `0` console errors):**  
+> **https://ananyaedara30-ui.github.io/global-trade-economic-resilience/**  
+> *(Offline fallback copy also included at `dashboard/global_trade_analytics_report.html` — contains derived Gold KPI aggregates only, zero raw datasets or credentials.)*
 
 ![Executive Dashboard Overview](docs/screenshots/dashboard_desktop_overview.png)
 
@@ -84,6 +89,6 @@ pytest
 | **Proposal & Design** | [Project Proposal](docs/project_proposal.md) · [Architecture](docs/architecture.md) · [Medallion & Star Schema](docs/medallion_and_star_schema.md) · [Data Dictionary](docs/data_dictionary.md) · [ADRs 0001–0004](docs/adr/) |
 | **Cloud (MongoDB + S3)** | [MongoDB Verification Report](docs/mongodb_verification_report.md) · [MongoDB Demo Queries](docs/mongodb_demo_queries.md) · [Cloud Setup Guide](docs/cloud_setup_guide.md) · [S3-Only IAM Policy](docs/iam_least_privilege_policy.json) |
 | **Quality & Governance** | [Source Profile](docs/source_profile_report.md) · [Data Quality Report](docs/data_quality_report.md) · [KPI Glossary](docs/kpi_glossary.md) · [Governance & DPIA-Lite](docs/governance_pack.md) · [Risk Register](docs/risk_register.md) · [Conceptual Q&A](docs/conceptual_qa.md) · [AI-Use Log](docs/ai_use_log.md) · [Dataset Licensing](docs/dataset_acquisition_and_licensing.md) |
-| **BI, Power BI & Miro** | [Executive Offline HTML Dashboard](dashboard/global_trade_analytics_report.html) · [Power BI 3-Page Package](powerbi/POWER_BI_IMPLEMENTATION_GUIDE.md) & [Feasibility Status (`pbix` pending)](powerbi/POWER_BI_FEASIBILITY_AND_STATUS.md) · [Miro Architecture Board](https://miro.com/app/board/uXjVEBg1n_Q=/) & [Local PNG/SVG/Mermaid](miro/MIRO_IMPORT_AND_LAYOUT_GUIDE.md) |
+| **BI, Power BI & Miro** | [Live Interactive Dashboard (GitHub Pages)](https://ananyaedara30-ui.github.io/global-trade-economic-resilience/) · [Offline HTML Copy](dashboard/global_trade_analytics_report.html) · [Power BI 3-Page Package](powerbi/POWER_BI_IMPLEMENTATION_GUIDE.md) & [Feasibility Status (`pbix` pending)](powerbi/POWER_BI_FEASIBILITY_AND_STATUS.md) · [Miro Architecture Board](https://miro.com/app/board/uXjVEBg1n_Q=/) & [Local PNG/SVG/Mermaid](miro/MIRO_IMPORT_AND_LAYOUT_GUIDE.md) |
 | **ML & PySpark** | [ML Model Card](docs/ml_model_card.md) · [Day 7 ML Notebook](notebooks/Day7_ML_Country_Trade_Clustering.ipynb) · [Executed Colab PySpark Mirror (Saved Outputs)](notebooks/Colab_PySpark_Medallion_Mirror.ipynb) |
 | **Presentation, Demo & Viva** | [10-Slide Presentation (.pdf)](presentation/Ananya_Edara_Global_Trade_Presentation.pdf) · [Editable Deck (.pptx)](presentation/Ananya_Edara_Global_Trade_Presentation.pptx) · [Full Speaking Script](docs/presentation_script.md) · [1-Page Viva Revision Sheet](docs/viva_revision_sheet.md) · [5-Min Live Demo Guide](docs/live_demonstration_guide.md) · [50 Viva Q&As](presentation/viva_50_questions_and_answers.md) |

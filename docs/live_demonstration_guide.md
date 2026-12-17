@@ -3,7 +3,8 @@
 **Student:** Ananya Edara  
 **Project:** Global Merchandise Trade & Economic Resilience (2020–2024)  
 **GitHub Repository:** `https://github.com/ananyaedara30-ui/global-trade-economic-resilience`  
-**Miro Board:** `https://miro.com/app/board/uXjVEBg1n_Q=/`
+**Live Public Dashboard (GitHub Pages):** `https://ananyaedara30-ui.github.io/global-trade-economic-resilience/`  
+**Miro Board (Anonymous View-Only Verified):** `https://miro.com/app/board/uXjVEBg1n_Q=/`
 
 > Follow this exact 5-step sequence during your viva Q&A. **Steps 1 & 2 work 100% offline** (zero Wi-Fi dependency!), so even if classroom internet drops, your live demo never fails.
 
@@ -12,9 +13,9 @@
 ## Pre-Demo 60-Second Prep Checklist (Before You Start Presenting)
 - Open a macOS Terminal in `~/Downloads/Ananya_Big_Data_Project` with `source .venv/bin/activate`.
 - Open 4 browser tabs in advance (hide bookmark bars / private info):
-  1. **Tab 1 (Offline Local File):** `dashboard/global_trade_analytics_report.html`
-  2. **Tab 2 (GitHub Live Repo):** `https://github.com/ananyaedara30-ui/global-trade-economic-resilience`
-  3. **Tab 3 (Miro Board):** `https://miro.com/app/board/uXjVEBg1n_Q=/`
+  1. **Tab 1 (Live Public Dashboard — Offline Backup Ready):** `https://ananyaedara30-ui.github.io/global-trade-economic-resilience/` *(offline backup: `dashboard/global_trade_analytics_report.html`)*
+  2. **Tab 2 (GitHub Live Repo + Green CI):** `https://github.com/ananyaedara30-ui/global-trade-economic-resilience`
+  3. **Tab 3 (Miro Board — Guest View Verified):** `https://miro.com/app/board/uXjVEBg1n_Q=/`
   4. **Tab 4 (Optional Cloud Tabs):** MongoDB Atlas Data Explorer (`AnanyaCluster`) & AWS S3 Console (`ananya-global-trade-portfolio-2026`, `eu-north-1`)
 
 ---

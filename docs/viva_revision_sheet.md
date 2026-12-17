@@ -2,7 +2,7 @@
 
 **Student:** Ananya Edara · **Professor:** Bharadwaj Pulipati · **Module:** Big Data & Business Intelligence (SRH University)  
 **Project:** Global Merchandise Trade & Economic Resilience (2020–2024)  
-**GitHub:** `https://github.com/ananyaedara30-ui/global-trade-economic-resilience` · **Miro:** `https://miro.com/app/board/uXjVEBg1n_Q=/`
+**GitHub:** `https://github.com/ananyaedara30-ui/global-trade-economic-resilience` · **Live Dashboard:** `https://ananyaedara30-ui.github.io/global-trade-economic-resilience/` · **Miro:** `https://miro.com/app/board/uXjVEBg1n_Q=/`
 
 ---
 
