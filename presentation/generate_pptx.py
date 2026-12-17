@@ -410,7 +410,7 @@ Finally, storing Gold as ZSTD Parquet cut size 2.37x vs. CSV, and Hive-partition
         [
             "Global exports surged +41% from $17.16T (2020) to $24.18T (2022) before stabilizing at $22.86T (-0.3% YoY in 2024); 5-year cumulative exports = $108.67T.",
             "2024 Global SUM/SUM Trade Openness = 40.5% across $110.5T GDP (195 economies with valid GDP); S19 Taiwan contributed $531.3B in 2024 exports.",
-            "Dashboard QA'd across 1440px, 900px, and 414px widths with live Year/Region/Sector/Country filters; complete 3-page Power BI package ready in powerbi/.",
+            "Live BI & Alternative Enterprise Layer: GitHub Pages Interactive Dashboard verified (1440px/414px) + 3 live Tableau Cloud dashboards verified ($108.67T, $0.00 diff); 3-page Power BI package ready in powerbi/.",
         ],
         accent=NAVY,
     )
@@ -524,8 +524,8 @@ From a governance perspective, there is zero personal data under GDPR, yet our D
         [
             "Right-Sized Architecture: DuckDB + ZSTD Parquet (<1s, $0) + Live MongoDB Atlas (1,085 docs) + Live Private S3 eu-north-1 (38 files, 14.75 MB, AES256).",
             "Dual-Engine Parity & Tests: Exact $0.00 Silver ↔ Gold reconciliation ($108.6734T) verified in BOTH DuckDB & Google Colab PySpark (BroadcastHashJoin); 23/23 pytest pass.",
-            "Portfolio Deliverables: Offline Interactive HTML Dashboard, 3-page Power BI build package, Miro architecture board (3 diagrams), Model Card & Governance Pack.",
-            "Transparent Pending Items: Power BI .pbix assembly (requires Windows; Fabric self-service blocked), Miro anonymous-view check, and GitHub publish after final approval.",
+            "Portfolio Deliverables: Live GitHub Pages Dashboard, 3 Verified Tableau Cloud Dashboards, Miro Board (Guest View Verified), 3-Page Power BI Package, Model Card & Governance Pack.",
+            "Transparent Pending Items: Power BI .pbix assembly (requires Windows; Fabric self-service blocked) & 1-click Chrome save of Tableau .twbx before trial expires.",
         ],
         accent=NAVY,
     )

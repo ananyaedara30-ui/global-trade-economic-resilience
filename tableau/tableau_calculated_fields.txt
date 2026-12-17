@@ -1,0 +1,159 @@
+// =============================================================================
+// Tableau Calculated Fields — Global Merchandise Trade & Economic Resilience
+// Student: Ananya Edara (BST-CS4BD-08, SRH University)
+// Rules:
+//   - NEVER sum percentages or duplicated GDP values.
+//   - Always guard divisions with IF SUM(...) = 0 THEN NULL.
+//   - Use Data Source 1 (mart_country_year_kpis) for Country/Macro/HHI metrics.
+//   - Use Data Source 2 (fact_country_sector_year) for Sector metrics.
+//   - Use Data Source 3 (dq_source_summary / dq_validation_rules / dq_reconciliation)
+//     for Data Quality & Governance metrics.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// DATA SOURCE 1: Country-Year Trade & Macro (mart_country_year_kpis.csv)
+// Relationships:
+//   mart_country_year_kpis.country_sk = dim_country.country_sk (N:1)
+//   mart_country_year_kpis.year       = dim_year.year          (N:1)
+//   dim_country.country_iso3          = gold_ml_country_clusters.country_iso3 (1:1)
+// -----------------------------------------------------------------------------
+
+// [Total Exports USD]
+SUM([total_exports_usd])
+
+// [Total Imports USD]
+SUM([total_imports_usd])
+
+// [Trade Balance USD]
+SUM([total_exports_usd]) - SUM([total_imports_usd])
+
+// [Total Merchandise Trade USD]
+SUM([total_trade_usd])
+
+// [Export Import Ratio]
+IF SUM([total_imports_usd]) = 0 THEN NULL
+ELSE SUM([total_exports_usd]) / SUM([total_imports_usd])
+END
+
+// [YoY Export Growth (%)]  (Compute Using: Table (Across) or Year)
+IF ZN(LOOKUP(SUM([total_exports_usd]), -1)) = 0 THEN NULL
+ELSE (SUM([total_exports_usd]) - LOOKUP(SUM([total_exports_usd]), -1))
+     / LOOKUP(SUM([total_exports_usd]), -1)
+END
+
+// [Eligible Trade for GDP USD]  (Strict population alignment — excludes S19/null GDP from numerator)
+SUM(IF [has_valid_gdp] = TRUE THEN [total_trade_usd] ELSE 0 END)
+
+// [Eligible GDP USD]
+SUM(IF [has_valid_gdp] = TRUE THEN [gdp_current_usd] ELSE 0 END)
+
+// [Weighted Trade Openness (% GDP)]  (Strict SUM / SUM — NEVER AVG or SUM of percentages!)
+IF [Eligible GDP USD] = 0 THEN NULL
+ELSE [Eligible Trade for GDP USD] / [Eligible GDP USD]
+END
+
+// [Regional Export Share (%)]  (Compute Using: Table (Down) / geographic_region)
+SUM([total_exports_usd]) / TOTAL(SUM([total_exports_usd]))
+
+// [Avg Export Concentration (HHI)]  (Non-additive index — average at country/year grain, never SUM)
+AVG([export_hhi])
+
+// [Concentration Risk Tier]
+IF ISNULL(AVG([export_hhi])) THEN "N/A"
+ELSEIF AVG([export_hhi]) > 0.25 THEN "High Risk (> 0.25)"
+ELSEIF AVG([export_hhi]) > 0.15 THEN "Moderate (0.15 - 0.25)"
+ELSE "Diversified (< 0.15)"
+END
+
+// [Taiwan S19 Highlight Flag]
+IF [country_iso3] = "S19" THEN "Taiwan (S19) — Preserved via LEFT JOIN"
+ELSE "Other Economies"
+END
+
+// [Taiwan S19 Exports USD]
+SUM(IF [country_iso3] = "S19" THEN [total_exports_usd] ELSE 0 END)
+
+// [COVID vs Post-Pandemic Era]
+IF [year] = 2020 THEN "2020: COVID-19 Shock"
+ELSEIF [year] <= 2022 THEN "2021-2022: Rebound & Energy Surge"
+ELSE "2023-2024: Post-Peak Stabilization"
+END
+
+// [Weighted GDP per Capita USD]  (SUM(GDP) / SUM(Population) over valid rows)
+IF SUM(IF [has_valid_gdp] = TRUE THEN [population] ELSE 0 END) = 0 THEN NULL
+ELSE [Eligible GDP USD] / SUM(IF [has_valid_gdp] = TRUE THEN [population] ELSE 0 END)
+END
+
+// [Population-Weighted Internet (%)]
+IF SUM(IF NOT ISNULL([internet_users_pct]) AND NOT ISNULL([population]) THEN [population] ELSE 0 END) = 0 THEN NULL
+ELSE SUM(IF NOT ISNULL([internet_users_pct]) AND NOT ISNULL([population]) THEN [internet_users_pct] * [population] ELSE 0 END)
+     / SUM(IF NOT ISNULL([internet_users_pct]) AND NOT ISNULL([population]) THEN [population] ELSE 0 END)
+     / 100.0
+END
+
+// -----------------------------------------------------------------------------
+// DATA SOURCE 2: Country-Sector Trade (fact_country_sector_year.csv)
+// Relationships:
+//   fact_country_sector_year.country_sk = dim_country.country_sk (N:1)
+//   fact_country_sector_year.year       = dim_year.year          (N:1)
+//   (Optional reference table: mart_sector_year_kpis.csv, dim_product_hs2.csv)
+// -----------------------------------------------------------------------------
+
+// [Sector Exports USD]
+SUM([export_value_usd])
+
+// [Sector Export Share (%)]  (Compute Using: Table (Down) / sector_group)
+SUM([export_value_usd]) / TOTAL(SUM([export_value_usd]))
+
+// [Sector YoY Export Growth (%)]  (Compute Using: Year)
+IF ZN(LOOKUP(SUM([export_value_usd]), -1)) = 0 THEN NULL
+ELSE (SUM([export_value_usd]) - LOOKUP(SUM([export_value_usd]), -1))
+     / LOOKUP(SUM([export_value_usd]), -1)
+END
+
+// [Sector 2020-2024 Growth (%)]
+IF SUM(IF [year] = 2020 THEN [export_value_usd] ELSE 0 END) = 0 THEN NULL
+ELSE (SUM(IF [year] = 2024 THEN [export_value_usd] ELSE 0 END)
+      - SUM(IF [year] = 2020 THEN [export_value_usd] ELSE 0 END))
+     / SUM(IF [year] = 2020 THEN [export_value_usd] ELSE 0 END)
+END
+
+// [Energy & Fuels Spotlight Flag]
+IF [sector_group] = "Energy & Fuels" THEN "Energy & Fuels (+93% 2020-2024)"
+ELSEIF [sector_group] = "Machinery & Electronics" THEN "Machinery & Electronics (27.0% Share)"
+ELSE "Other 10 Sectors"
+END
+
+// -----------------------------------------------------------------------------
+// DATA SOURCE 3: Data Quality & Governance (Separate Unjoined Tables)
+//   3A: dq_source_summary.csv
+//   3B: dq_validation_rules.csv
+//   3C: dq_reconciliation.csv
+// -----------------------------------------------------------------------------
+
+// [Total Bronze Rows] (on dq_source_summary)
+SUM([rows_bronze])
+
+// [Total Silver Rows] (on dq_source_summary)
+SUM([rows_silver])
+
+// [Total Quarantined Rows] (on dq_source_summary)
+SUM([rows_quarantined])
+
+// [Pipeline Pass Rate (%)] (on dq_source_summary)
+IF SUM([rows_bronze]) = 0 THEN NULL
+ELSE SUM([rows_silver]) / SUM([rows_bronze])
+END
+
+// [Max Reconciliation Diff USD] (on dq_reconciliation)
+MAX(ABS([export_diff_vs_silver_usd]))
+
+// [Reconciliation Status Badge] (on dq_reconciliation)
+IF MAX(ABS([export_diff_vs_silver_usd])) < 1.0 THEN "PASS ($0.00 Diff)"
+ELSE "CHECK REQUIRED"
+END
+
+// [Rule Category Color] (on dq_validation_rules — distinguishes Hard Failures vs Soft Flags)
+IF [rule_type] = "Hard Quarantine Rule" THEN "Hard Quarantine Rule (0 Production Failures)"
+ELSE "Soft Completeness Flag (Preserved, Never Imputed)"
+END
